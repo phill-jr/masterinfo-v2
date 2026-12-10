@@ -74,8 +74,11 @@
     }).join(' + ');
 
     var totalApps = apps.length;
-    var visible = apps.slice(0, 4);
-    var rest = totalApps - visible.length;
+    // App com "faixa" (logo horizontal de parceiro) sai dos ícones e ganha faixa própria,
+    // inteira e sem recorte: manual da marca não permite reduzir/alterar o logo.
+    var faixas = apps.filter(function (a) { return a.faixa; });
+    var visible = apps.filter(function (a) { return !a.faixa; }).slice(0, 4);
+    var rest = totalApps - visible.length - faixas.length;
 
     var logosHtml = visible.map(function (a) {
       if (a.logo) {
@@ -84,12 +87,17 @@
       return '<span class="vitrine-fallback">' + escapeHtml(initial(a.nome)) + '</span>';
     }).join('');
 
+    var faixasHtml = faixas.map(function (a) {
+      return '<div class="vitrine-faixa"><img src="' + escapeHtml(assetUrl(a.faixa)) + '" alt="' + escapeHtml(a.faixaAlt || a.nome) + '" width="640" height="96" loading="lazy"></div>';
+    }).join('');
+
     var moreHtml = rest > 0 ? '<span class="vitrine-more">+' + rest + '</span>' : '';
 
     return (
       '<div class="plan-apps-vitrine" style="--cat-color:' + corCat + ';cursor:pointer" data-cats="' + escapeHtml(cats.join(',')) + '">' +
       '<span class="vitrine-cat"><span class="vitrine-cat-dot"></span>' + escapeHtml(catLabel) + '</span>' +
       '<div class="vitrine-logos">' + logosHtml + moreHtml + '</div>' +
+      faixasHtml +
       '<a href="#" class="vitrine-link" data-vitrine-link role="button">Ver os ' + totalApps + ' apps disponíveis <i class="ph ph-arrow-up-right"></i></a>' +
       '</div>'
     );

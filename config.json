@@ -747,6 +747,8 @@
             "apps": [
                 {
                     "nome": "Amazon Prime",
+                    "faixa": "imgs\/sky-amazon-prime.png",
+                    "faixaAlt": "SKY+ com Amazon Prime incluso",
                     "logo": "imgs\/prime-video.png"
                 },
                 {
