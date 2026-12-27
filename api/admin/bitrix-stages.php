@@ -36,7 +36,8 @@ try {
     ], $r['result'] ?? []);
 
     echo json_encode(['ok' => true, 'category_id' => $categoryId, 'stages' => $stages]);
-} catch (Exception $e) {
+} catch (\Throwable $e) {
+    error_log('[bitrix-stages] ' . get_class($e) . ': ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
     http_response_code(502);
     echo json_encode(['ok' => false, 'error' => $e->getMessage()]);
 }

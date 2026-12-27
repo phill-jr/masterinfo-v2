@@ -16,19 +16,41 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // ─── Rate limiting: 5 tentativas / 15 min por IP ───
+// A tentativa e RESERVADA (count++) sob flock ANTES de validar a senha. Com o
+// read-modify-write antigo (sem lock, incremento so apos a falha), uma rajada de
+// requests paralelos lia o mesmo count e furava o teto de 5. Login OK zera o contador.
 $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
 $rateFile = sys_get_temp_dir() . '/mi_login_' . md5($ip);
-$rateData = file_exists($rateFile)
-    ? json_decode(file_get_contents($rateFile), true)
-    : ['count' => 0, 'reset' => time() + 900];
 
-if (time() > ($rateData['reset'] ?? 0)) {
+$rateFh = @fopen($rateFile, 'c+');
+if ($rateFh === false) {
+    // Fail-closed: sem contador nao ha protecao contra brute force.
+    error_log('[login] rate-limit: nao foi possivel abrir ' . $rateFile);
+    http_response_code(503);
+    echo json_encode(['error' => 'Login indisponivel no momento. Tente novamente.']);
+    exit;
+}
+flock($rateFh, LOCK_EX);
+$rateRaw  = stream_get_contents($rateFh);
+$rateData = ($rateRaw !== '' && $rateRaw !== false) ? json_decode($rateRaw, true) : null;
+if (!is_array($rateData) || time() > ($rateData['reset'] ?? 0)) {
     $rateData = ['count' => 0, 'reset' => time() + 900];
 }
+$rateBlocked = (($rateData['count'] ?? 0) >= 5);
+if (!$rateBlocked) {
+    $rateData['count'] = ($rateData['count'] ?? 0) + 1;
+    rewind($rateFh);
+    ftruncate($rateFh, 0);
+    fwrite($rateFh, json_encode($rateData));
+    fflush($rateFh);
+}
+flock($rateFh, LOCK_UN);
+fclose($rateFh);
 
-if ($rateData['count'] >= 5) {
+if ($rateBlocked) {
     $wait = max(1, ($rateData['reset'] ?? time()) - time());
     http_response_code(429);
+    header('Retry-After: ' . $wait);
     echo json_encode(['error' => "Muitas tentativas. Aguarde {$wait} segundos."]);
     exit;
 }
@@ -45,9 +67,6 @@ $storedHash = ADMIN_USERS[$user] ?? null;
 $verifyHash = $storedHash ?? '$2y$12$0000000000000000000000000000000000000000000000000000u';
 
 if ($storedHash === null || !password_verify($pass, $verifyHash)) {
-    $rateData['count']++;
-    file_put_contents($rateFile, json_encode($rateData), LOCK_EX);
-
     // Delay para dificultar brute force
     sleep(1);
 

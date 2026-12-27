@@ -30,7 +30,8 @@ try {
     ], $r['result'] ?? []);
 
     echo json_encode(['ok' => true, 'sources' => $sources]);
-} catch (Exception $e) {
+} catch (\Throwable $e) {
+    error_log('[bitrix-sources] ' . get_class($e) . ': ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
     http_response_code(502);
     echo json_encode(['ok' => false, 'error' => $e->getMessage()]);
 }

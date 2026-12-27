@@ -24,7 +24,8 @@ try {
         'id'    => $u['ID'] ?? null,
         'admin' => $u['ADMIN'] ?? false,
     ]);
-} catch (Exception $e) {
+} catch (\Throwable $e) {
+    error_log('[bitrix-test] ' . get_class($e) . ': ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
     http_response_code(502);
     echo json_encode(['ok' => false, 'error' => $e->getMessage()]);
 }
