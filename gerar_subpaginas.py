@@ -695,7 +695,7 @@ def footer(depth, boleto=True, extra_scripts=""):
     <i class="ph-fill ph-barcode"></i>
     <span class="boleto-pulse"></span>
   </a>
-  <script src="{base}marina-widget.js?v=20260617-a" defer></script>''') if boleto else ""
+  <script src="{base}marina-widget.js?v=20261227-xss" defer></script>''') if boleto else ""
     return f'''
   <!-- FOOTER -->
   <footer class="footer" id="contato">
@@ -1465,7 +1465,7 @@ CHAT_BOLETOS_HTML = r'''
     }
     elCpfInput.addEventListener('input', function(){ elCpfInput.classList.remove('mi-cpf-err'); elCpfInput.value = maskCpf(elCpfInput.value); });
 
-    function esc(s){ var d = document.createElement('div'); d.textContent = (s==null?'':String(s)); return d.innerHTML; }
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
     // Markdown leve (a Marina responde com **negrito** e tabelas | | |). Escapa antes (XSS-safe).
     function mdRender(raw){
       var lines = String(raw==null?'':raw).split('\n'), html='', i=0;

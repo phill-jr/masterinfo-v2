@@ -218,7 +218,8 @@
   }
   elCpfInput.addEventListener('input', function () { elCpfInput.classList.remove('marina-cpf-err'); elCpfInput.value = maskCpf(elCpfInput.value); });
 
-  function esc(s) { var d = document.createElement('div'); d.textContent = (s == null ? '' : String(s)); return d.innerHTML; }
+  // Escapa tambem aspas: o resultado vai dentro de atributos (href, data-copy), nao so em texto.
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
   // Markdown leve (a Marina responde com **negrito** e tabelas | | |). Escapa antes (XSS-safe).
   function mdRender(raw) {
     var lines = String(raw == null ? '' : raw).split('\n'), html = '', i = 0;

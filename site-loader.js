@@ -439,7 +439,7 @@
         var kids = (it.children || []).map(function (c) {
           var logo = c.logo ? '<img class="dropdown-logo dropdown-logo-real" src="' + esc(c.logo) + '" alt="' + esc(c.label) + '" loading="lazy">' : '';
           var tgt = c.target ? ' target="' + esc(c.target) + '" rel="noopener"' : '';
-          return '<li><a href="' + esc(slashify(c.href || '#')) + '"' + tgt + ' class="dropdown-link">' + logo + esc(c.label) + '</a></li>';
+          return '<li><a href="' + esc(safeHref(slashify(c.href || '#'))) + '"' + tgt + ' class="dropdown-link">' + logo + esc(c.label) + '</a></li>';
         }).join('');
         return '<li class="nav-item has-mega">' +
           '<button class="nav-trigger" type="button">' + esc(it.label) + ' <i class="ph ph-caret-down nav-trigger-caret"></i></button>' +
@@ -447,7 +447,7 @@
           '</li>';
       }
       var tgt = it.target ? ' target="' + esc(it.target) + '" rel="noopener"' : '';
-      return '<li class="nav-item"><a href="' + esc(slashify(it.href || '#')) + '"' + tgt + ' class="nav-link">' + esc(it.label) + '</a></li>';
+      return '<li class="nav-item"><a href="' + esc(safeHref(slashify(it.href || '#'))) + '"' + tgt + ' class="nav-link">' + esc(it.label) + '</a></li>';
     }).join('');
 
     // Divisor + lista da direita eram do layout antigo (2 grupos) — vira uma linha unica.
@@ -459,7 +459,7 @@
     if (mh.clientButton) {
       var btn = nav.querySelector('.header-client-btn');
       if (btn) {
-        if (mh.clientButton.href) btn.setAttribute('href', mh.clientButton.href);
+        if (mh.clientButton.href) btn.setAttribute('href', safeHref(mh.clientButton.href));
         if (mh.clientButton.target) btn.setAttribute('target', mh.clientButton.target);
         var sp = btn.querySelector('span');
         if (sp && mh.clientButton.label != null) sp.textContent = mh.clientButton.label;
@@ -551,7 +551,7 @@
       var links = (col.links || []).map(function (l) {
         var icon = l.icone ? '<i class="' + esc(l.icone) + '"></i> ' : '';
         var tgt = l.target ? ' target="' + esc(l.target) + '" rel="noopener"' : '';
-        return '<a href="' + esc(slashify(l.href)) + '"' + tgt + '>' + icon + esc(l.label) + '</a>';
+        return '<a href="' + esc(safeHref(slashify(l.href))) + '"' + tgt + '>' + icon + esc(l.label) + '</a>';
       }).join('');
       return '<div class="footer-col"><h4>' + esc(col.titulo) + '</h4>' + links + '</div>';
     }).join('');
@@ -625,7 +625,7 @@
       if (s.title || s.cta) {
         var cta = '';
         if (s.cta) {
-          var ctaHref = s.plano ? 'checkout.html?plano=' + encodeURIComponent(s.plano) : (s.href || '#planos');
+          var ctaHref = s.plano ? 'checkout.html?plano=' + encodeURIComponent(s.plano) : safeHref(s.href || '#planos');
           cta = '<a class="hero-slide-cta" href="' + esc(ctaHref) + '"' +
             (s.plano ? ' data-plano="' + esc(s.plano) + '"' : '') + '>' +
             esc(s.cta) + ' <i class="ph ph-arrow-right"></i></a>';
@@ -642,7 +642,7 @@
       }
 
       // Modo banner (config.heroSlides): slide inteiro é o link.
-      return '<a href="' + esc(s.href || '#planos') + '" class="hero-slide' + active + ' ' + esc(bg) + '"' +
+      return '<a href="' + esc(safeHref(s.href || '#planos')) + '" class="hero-slide' + active + ' ' + esc(bg) + '"' +
         ' data-slide="' + i + '"' +
         (s.plano ? ' data-plano="' + esc(s.plano) + '"' : '') +
         ' aria-label="' + aria + '">' +
@@ -877,7 +877,7 @@
       // Destino: o PLANO (dropdown do admin = cp.ctaPlano) tem prioridade; ctaHref
       // legado é fallback. Resolvido aqui → tira o data-plano pra não duplicar com
       // o wireCheckoutLinks.
-      var dest = cp.ctaPlano ? ('checkout.html?plano=' + encodeURIComponent(cp.ctaPlano)) : (cp.ctaHref || '');
+      var dest = cp.ctaPlano ? ('checkout.html?plano=' + encodeURIComponent(cp.ctaPlano)) : safeHref(cp.ctaHref || '');
       cta.removeAttribute('data-plano');
       if (dest) cta.setAttribute('href', dest);
       cta.onclick = function (e) {
@@ -1128,7 +1128,7 @@
   }
   function setHref(sel, val) {
     var el = document.querySelector(sel);
-    if (el && val) el.setAttribute('href', val);
+    if (el && val) el.setAttribute('href', safeHref(val));
   }
   function setMeta(sel, val, attr) {
     var el = document.querySelector(sel);
@@ -1136,9 +1136,19 @@
   }
   function esc(str) {
     if (str == null) return '';
-    var d = document.createElement('div');
-    d.textContent = str;
-    return d.innerHTML;
+    // Escapa tambem aspas: o resultado vai dentro de atributos (href, src, class, alt).
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  // Link vindo do config: so passa http(s), mailto, tel e caminho relativo/ancora.
+  // Qualquer outro esquema (javascript:, data:, vbscript:) vira '#'. O navegador ignora
+  // espacos e caracteres de controle antes do esquema, por isso sao removidos no teste.
+  function safeHref(u) {
+    if (u == null) return '';
+    u = String(u);
+    var m = /^([a-z][a-z0-9+.-]*):/i.exec(u.replace(/[\u0000-\u0020]/g, ''));
+    if (m && !/^(https?|mailto|tel)$/i.test(m[1])) return '#';
+    return u;
   }
   // Markdown mínimo para os textos livres do admin: escapa tudo e reabilita **negrito**.
   // Assim o Philipe controla a ênfase sem que o campo vire um vetor de HTML solto.

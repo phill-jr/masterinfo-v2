@@ -13,10 +13,13 @@
   // externa (ViaCEP) em innerHTML. Para texto fixo do codigo, nao precisa.
   function escH(s) {
     if (s == null) return '';
-    var d = document.createElement('div');
-    d.textContent = String(s);
-    return d.innerHTML;
+    // Escapa tambem aspas: o resultado e usado dentro de atributos (class, data-*).
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
+  // ID que vai dentro de onclick="fn('...')": escape de HTML nao basta ali (o parser
+  // decodifica a entidade antes do JS rodar), entao so passam caracteres de slug.
+  function safeId(s) { return String(s == null ? '' : s).replace(/[^A-Za-z0-9_-]/g, ''); }
 
   // ─── Config (loaded from config.json, fallback hardcoded) ───
   var PLANS = {};
@@ -337,14 +340,14 @@
       var p = state.plan;
       container.innerHTML =
         '<div class="ck-plan-card selected">' +
-          (p.badge ? '<span class="ck-plan-badge">' + p.badge + '</span>' : '') +
+          (p.badge ? '<span class="ck-plan-badge">' + escH(p.badge) + '</span>' : '') +
           '<div class="ck-plan-info">' +
-            '<div class="ck-plan-name">' + p.name + '</div>' +
-            '<div class="ck-plan-speed">' + p.speed + ' <small>' + p.speedUnit + '</small></div>' +
+            '<div class="ck-plan-name">' + escH(p.name) + '</div>' +
+            '<div class="ck-plan-speed">' + escH(p.speed) + ' <small>' + escH(p.speedUnit) + '</small></div>' +
             '<div class="ck-plan-price">R$ ' + formatPrice(p.price) + ' <small>/mes</small></div>' +
             ((p.price - p.pricePontual) > 0 ? '<div class="ck-plan-desconto"><i class="ph-fill ph-check-circle"></i> R$ ' + formatPrice(p.pricePontual) + ' pagando em dia <strong>(R$ ' + formatPrice(p.price - p.pricePontual) + ' OFF)</strong></div>' : '') +
             '<ul class="ck-plan-features">' +
-              p.features.map(function (f) { return '<li><i class="ph-fill ph-check-circle"></i> ' + f + '</li>'; }).join('') +
+              p.features.map(function (f) { return '<li><i class="ph-fill ph-check-circle"></i> ' + escH(f) + '</li>'; }).join('') +
             '</ul>' +
           '</div>' +
           '<span class="ck-plan-change" onclick="changePlan()">Trocar plano</span>' +
@@ -391,14 +394,14 @@
       var p = PLANS[id];
       var isSelected = state.plan && state.plan.id === id;
       html +=
-        '<div class="ck-plan-card' + (isSelected ? ' selected' : '') + '" onclick="pickPlan(\'' + id + '\')">' +
-          (p.badge ? '<span class="ck-plan-badge">' + p.badge + '</span>' : '') +
-          '<div class="ck-plan-name">' + p.name + '</div>' +
-          (p.tagline ? '<div class="ck-plan-tagline">' + p.tagline + '</div>' : '') +
-          '<div class="ck-plan-speed">' + p.speed + ' <small>' + p.speedUnit + '</small></div>' +
+        '<div class="ck-plan-card' + (isSelected ? ' selected' : '') + '" onclick="pickPlan(\'' + safeId(id) + '\')">' +
+          (p.badge ? '<span class="ck-plan-badge">' + escH(p.badge) + '</span>' : '') +
+          '<div class="ck-plan-name">' + escH(p.name) + '</div>' +
+          (p.tagline ? '<div class="ck-plan-tagline">' + escH(p.tagline) + '</div>' : '') +
+          '<div class="ck-plan-speed">' + escH(p.speed) + ' <small>' + escH(p.speedUnit) + '</small></div>' +
           '<div class="ck-plan-price">R$ ' + formatPrice(p.price) + ' <small>/mes</small></div>' +
           ((p.price - p.pricePontual) > 0 ? '<div class="ck-plan-desconto"><i class="ph-fill ph-check-circle"></i> R$ ' + formatPrice(p.pricePontual) + ' pagando em dia <strong>(R$ ' + formatPrice(p.price - p.pricePontual) + ' OFF)</strong></div>' : '') +
-          (p.features && p.features.length ? '<ul class="ck-plan-features">' + p.features.map(function (f) { return '<li><i class="ph-fill ph-check-circle"></i> ' + f + '</li>'; }).join('') + '</ul>' : '') +
+          (p.features && p.features.length ? '<ul class="ck-plan-features">' + p.features.map(function (f) { return '<li><i class="ph-fill ph-check-circle"></i> ' + escH(f) + '</li>'; }).join('') + '</ul>' : '') +
         '</div>';
     });
 
@@ -627,16 +630,16 @@
       else if (isActive) cls += ' active';
 
       html +=
-        '<div class="' + cls + '" onclick="toggleAddon(\'' + addon.id + '\')" data-addon="' + addon.id + '">' +
+        '<div class="' + cls + '" onclick="toggleAddon(\'' + safeId(addon.id) + '\')" data-addon="' + escH(addon.id) + '">' +
           '<div class="ck-addon-header">' +
-            '<div class="ck-addon-icon"><i class="' + addon.icon + '"></i></div>' +
+            '<div class="ck-addon-icon"><i class="' + escH(addon.icon) + '"></i></div>' +
             '<div class="ck-addon-toggle"></div>' +
           '</div>' +
           '<div class="ck-addon-name">' + escH(addon.name) + '</div>' +
           '<div class="ck-addon-desc">' + escH(addon.desc) + '</div>' +
           (isIncluded
             ? '<div class="ck-addon-included-tag"><i class="ph-fill ph-check-circle"></i> Ja incluso no plano</div>'
-            : '<div class="ck-addon-price">R$ ' + formatPrice(addon.price) + ' <small>' + addon.unit + '</small></div>' +
+            : '<div class="ck-addon-price">R$ ' + formatPrice(addon.price) + ' <small>' + escH(addon.unit) + '</small></div>' +
               (addon.setup > 0 ? '<div class="ck-addon-setup">+ R$ ' + formatPrice(addon.setup) + ' instalacao</div>' : '')
           ) +
         '</div>';
@@ -789,7 +792,7 @@
     // Plan block
     html += '<div class="ck-review-block">' +
       '<h4><i class="ph-fill ph-lightning"></i> Plano</h4>' +
-      '<div class="ck-review-row"><span>Plano</span><span>' + p.name + ' ' + p.speed + ' ' + p.speedUnit + '</span></div>' +
+      '<div class="ck-review-row"><span>Plano</span><span>' + escH(p.name) + ' ' + escH(p.speed) + ' ' + escH(p.speedUnit) + '</span></div>' +
       '<div class="ck-review-row"><span>Mensal</span><span>R$ ' + formatPrice(p.price) + '</span></div>' +
     '</div>';
 
@@ -799,10 +802,10 @@
       html += '<div class="ck-review-block"><h4><i class="ph-fill ph-plus-circle"></i> Extras</h4>';
       activeAddons.forEach(function (a) {
         var isIncl = p && a.includedWith.indexOf(p.id) !== -1;
-        html += '<div class="ck-review-row"><span>' + a.name + '</span><span>' +
+        html += '<div class="ck-review-row"><span>' + escH(a.name) + '</span><span>' +
           (isIncl ? 'Incluso' : 'R$ ' + formatPrice(a.price) + '/mes') + '</span></div>';
         if (!isIncl && a.setup > 0) {
-          html += '<div class="ck-review-row"><span>' + a.name + ' (instalacao)</span><span>R$ ' + formatPrice(a.setup) + '</span></div>';
+          html += '<div class="ck-review-row"><span>' + escH(a.name) + ' (instalacao)</span><span>R$ ' + formatPrice(a.setup) + '</span></div>';
         }
       });
       html += '</div>';
@@ -1025,7 +1028,7 @@
       var html = '';
       activeAddons.forEach(function (a) {
         var isIncl = state.plan && a.includedWith.indexOf(state.plan.id) !== -1;
-        html += '<div class="ck-summary-addon-item"><span>' + a.name + '</span><span>' +
+        html += '<div class="ck-summary-addon-item"><span>' + escH(a.name) + '</span><span>' +
           (isIncl ? 'Incluso' : '+ R$ ' + formatPrice(a.price)) + '</span></div>';
       });
       addonsEl.innerHTML = html;

@@ -221,7 +221,7 @@
         const { data } = await api('auth-start.php', { method: 'POST', body: { cpf } });
         if (!data.ok) { flash($('msg-cpf'), data.message || 'Não foi possível continuar.'); return; }
         challenge = data.challenge;
-        $('code-dest').innerHTML = data.message || 'Enviamos um código de 6 dígitos.';
+        $('code-dest').textContent = data.message || 'Enviamos um código de 6 dígitos.';
         flash($('msg-code'), '');
         $('code').value = '';
         show('step-code'); $('code').focus();
@@ -284,7 +284,13 @@
       }
     }
 
+    // id e linha digitavel vao dentro de onclick="..." e de id="...": so passam os
+    // caracteres que esses campos realmente usam (defesa contra dado estranho do IXC).
+    const soId = (v) => String(v == null ? '' : v).replace(/[^A-Za-z0-9_-]/g, '');
+    const soLinha = (v) => String(v == null ? '' : v).replace(/[^0-9 .]/g, '');
+    const escT = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     function renderFatura(f) {
+      const fid = soId(f.id), linha = soLinha(f.linha_digitavel);
       const venc = vencida(f.vencimento);
       const badge = venc
         ? '<span class="badge venc">Vencida</span>'
@@ -293,16 +299,16 @@
         <div class="fat">
           <div class="row">
             <div>
-              <div class="venc"><i class="ph ph-calendar-blank"></i> Vence em ${fmtData(f.vencimento)}</div>
-              <div class="valor">${fmtBRL(f.valor_aberto || f.valor)}</div>
+              <div class="venc"><i class="ph ph-calendar-blank"></i> Vence em ${escT(fmtData(f.vencimento))}</div>
+              <div class="valor">${escT(fmtBRL(f.valor_aberto || f.valor))}</div>
             </div>
             ${badge}
           </div>
           <div class="acoes">
-            <button class="btn" onclick="segundaVia('${f.id}', this)"><i class="ph ph-file-pdf"></i> 2ª via (PDF)</button>
-            ${f.linha_digitavel ? `<button class="btn ghost" onclick="copiar('${f.linha_digitavel}', this)"><i class="ph ph-copy"></i> Copiar código</button>` : ''}
+            <button class="btn" onclick="segundaVia('${fid}', this)"><i class="ph ph-file-pdf"></i> 2ª via (PDF)</button>
+            ${linha ? `<button class="btn ghost" onclick="copiar('${linha}', this)"><i class="ph ph-copy"></i> Copiar código</button>` : ''}
           </div>
-          <div class="copytip" id="tip-${f.id}">✓ Código de barras copiado!</div>
+          <div class="copytip" id="tip-${fid}">✓ Código de barras copiado!</div>
         </div>`;
     }
 
