@@ -403,7 +403,7 @@
         },
         {
             "icone": "ph-fill ph-clock-countdown",
-            "titulo": "Instalação em 3 dias",
+            "titulo": "Instalação em 3 dias úteis",
             "descricao": "Contratou hoje, tá navegando amanhã. Sem enrolação, sem \"aguarde de 7 a 15 dias úteis\"."
         }
     ],
@@ -508,7 +508,7 @@
         },
         {
             "pergunta": "Quanto tempo demora a instalação?",
-            "resposta": "Na maioria dos casos, a instalação acontece em <strong>até 3 dias<\/strong> após a contratação. Você consulta a cobertura pelo seu endereço, escolhe o plano e agenda. O técnico leva a fibra até dentro da sua casa (FTTH), instala o roteador Wi-Fi e só sai com tudo funcionando e testado."
+            "resposta": "Na maioria dos casos, a instalação acontece em <strong>até 3 dias úteis<\/strong> após a contratação. Você consulta a cobertura pelo seu endereço, escolhe o plano e agenda. O técnico leva a fibra até dentro da sua casa (FTTH), instala o roteador Wi-Fi e só sai com tudo funcionando e testado."
         },
         {
             "pergunta": "Tem fidelidade?",
@@ -540,7 +540,7 @@
             ],
             "features": [
                 "1 app de TV \/ mês (cat. Standard)",
-                "Instalação em até 3 dias",
+                "Instalação em até 3 dias úteis",
                 "100% Fibra Óptica"
             ],
             "badge": null
@@ -579,7 +579,7 @@
             "categorias": [],
             "features": [
                 "1 Giga pra trabalho remoto",
-                "Instalação em até 3 dias",
+                "Instalação em até 3 dias úteis",
                 "100% Fibra Óptica"
             ],
             "badge": null
@@ -940,9 +940,9 @@
     },
     "seo": {
         "title": "MasterInfo Internet | Fibra Óptica 100% em Joinville",
-        "description": "Internet fibra óptica em Joinville a partir de R$ 99,99\/mês: 600 Mega a 1 Giga, instalação em até 3 dias, suporte local e nota 4,8 no Google.",
+        "description": "Internet fibra óptica em Joinville a partir de R$ 99,99\/mês: 600 Mega a 1 Giga, instalação em até 3 dias úteis, suporte local e nota 4,8 no Google.",
         "ogTitle": "MasterInfo Internet | Fibra Óptica 100% em Joinville",
-        "ogDescription": "Internet fibra óptica de verdade em Joinville. Planos de 600 Mega a 1 Giga, instalação em até 3 dias.",
+        "ogDescription": "Internet fibra óptica de verdade em Joinville. Planos de 600 Mega a 1 Giga, instalação em até 3 dias úteis.",
         "ogUrl": "https:\/\/masterinfointernet.com",
         "ogImage": "https:\/\/masterinfointernet.com\/og-image.jpg",
         "ogSiteName": "MasterInfo Internet",
@@ -972,7 +972,7 @@
         ],
         "features": [
             "Suporte Sábado e Domingo",
-            "Instalação em 3 dias",
+            "Instalação em 3 dias úteis",
             "100% Fibra Óptica"
         ],
         "ctaLabel": "Quero esse plano",
