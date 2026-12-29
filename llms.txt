@@ -32,7 +32,7 @@ Planos empresariais sob consulta pelo WhatsApp.
 - Planos residenciais (como escolher o plano para casa): https://masterinfointernet.com/planos-residenciais/
 
 ## Cobertura
-Bairros atendidos em Joinville: Comasa, Boa Vista, Espinheiros, Aventureiro, Jardim Paraíso, Jardim Sofia, Cubatão, Itinga, Nova Brasília, Rio Bonito, Estrada Timbé, Paranaguamirim e Iririú. Novos bairros são adicionados com frequência. A consulta de cobertura é feita por CEP no site.
+Bairros atendidos em Joinville: Comasa, Boa Vista, Espinheiros, Aventureiro, Jardim Paraíso, Jardim Sofia, Cubatão, Itinga, Nova Brasília, Rio Bonito, Estrada Timbé, Paranaguamirim e Iririú. Também atendemos Centro, América, Glória, Bom Retiro, Vila Nova e Costa e Silva. Novos bairros são adicionados com frequência. A consulta de cobertura é feita por CEP no site.
 
 ## Diferenciais
 - Atendimento 100% local: equipe que mora em Joinville e atende por WhatsApp, sem 0800 nem robô.

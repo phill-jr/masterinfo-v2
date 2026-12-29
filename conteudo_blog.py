@@ -78,7 +78,7 @@ PILARES = [
     <!--PLANS_GRID-->
 
     <h2>Cobertura: tem fibra no seu bairro?</h2>
-    <p>Atendemos grande parte de Joinville com rede própria de fibra. A forma mais rápida de saber se já chegamos no seu endereço é <strong>consultar a cobertura pelo CEP</strong> aqui no site, em poucos segundos. Se preferir o passo a passo, leia <a href="/blog/cobertura-fibra-cep-joinville/">como saber se tem fibra no seu endereço</a>.</p>
+    <p>Atendemos grande parte de Joinville com fibra óptica. A forma mais rápida de saber se já chegamos no seu endereço é <strong>consultar a cobertura pelo CEP</strong> aqui no site, em poucos segundos. Se preferir o passo a passo, leia <a href="/blog/cobertura-fibra-cep-joinville/">como saber se tem fibra no seu endereço</a>.</p>
     <p>Já atendemos regiões como Centro, América, Glória, Bom Retiro, Boa Vista, Vila Nova, Costa e Silva, Iririú e muitos outros bairros, com expansão constante para novas áreas.</p>
     <p>Páginas dedicadas por bairro: <a href="/internet-comasa-joinville/">Comasa</a>, <a href="/internet-boa-vista-joinville/">Boa Vista</a>, <a href="/internet-iririu-joinville/">Iririú</a>, <a href="/internet-espinheiros-joinville/">Espinheiros</a>, <a href="/internet-aventureiro-joinville/">Aventureiro</a>, <a href="/internet-itinga-joinville/">Itinga</a>, <a href="/internet-jardim-paraiso-joinville/">Jardim Paraíso</a>, <a href="/internet-jardim-sofia-joinville/">Jardim Sofia</a>, <a href="/internet-cubatao-joinville/">Cubatão</a>, <a href="/internet-nova-brasilia-joinville/">Nova Brasília</a>, <a href="/internet-rio-bonito-joinville/">Rio Bonito</a>, <a href="/internet-estrada-timbe-joinville/">Estrada Timbé</a> e <a href="/internet-paranaguamirim-joinville/">Paranaguamirim</a>.</p>
 
@@ -98,7 +98,7 @@ PILARES = [
 """,
         "faq": [
             ("A MasterInfo é de Joinville mesmo?", "Sim. Somos um provedor local, nascido e sediado em Joinville, há mais de 6 anos. Nossa equipe técnica e o suporte são todos da região."),
-            ("Quais bairros de Joinville têm cobertura?", "Atendemos boa parte da cidade com fibra própria, incluindo Centro, América, Glória, Bom Retiro, Boa Vista, Vila Nova, Costa e Silva e Iririú, entre outros. A maneira mais rápida de confirmar é consultar a cobertura pelo seu CEP aqui no site."),
+            ("Quais bairros de Joinville têm cobertura?", "Atendemos boa parte da cidade com fibra óptica, incluindo Centro, América, Glória, Bom Retiro, Boa Vista, Vila Nova, Costa e Silva e Iririú, entre outros. A maneira mais rápida de confirmar é consultar a cobertura pelo seu CEP aqui no site."),
             ("Qual a velocidade dos planos?", "Os planos vão de 600 Mega a 1 Giga, todos em fibra óptica, com Mesh Wi-Fi 6 incluso nos planos Ultra. A escolha ideal depende de quantas pessoas e aparelhos usam a internet ao mesmo tempo."),
             ("Quanto tempo leva para instalar?", "Após a confirmação de cobertura e contratação, a instalação costuma ser agendada para os próximos dias úteis, feita pela nossa equipe técnica local."),
         ],
@@ -154,7 +154,7 @@ PILARES = [
         "faq": [
             ("Qual a diferença entre link dedicado e internet residencial?", "No link dedicado a banda é exclusiva da sua empresa e garantida, com velocidade simétrica (download e upload iguais), IP fixo e SLA. A internet residencial é compartilhada e assimétrica, ótima para casa mas sem garantia de banda nos horários de pico."),
             ("A internet empresarial tem IP fixo?", "Sim. O link dedicado empresarial inclui IP fixo, necessário para servidores, VPN, câmeras, ponto eletrônico e acesso remoto."),
-            ("Vocês atendem empresas em toda Joinville?", "Atendemos a maior parte de Joinville com fibra própria e avaliamos a viabilidade técnica para o endereço da sua empresa. Fale com o comercial para confirmar a cobertura."),
+            ("Vocês atendem empresas em toda Joinville?", "Atendemos a maior parte de Joinville com fibra óptica e avaliamos a viabilidade técnica para o endereço da sua empresa. Fale com o comercial para confirmar a cobertura."),
             ("Como peço uma proposta?", "Pelo WhatsApp comercial (47) 98921-2991 ou pela página de contato. Montamos uma proposta sob medida conforme a banda e a estrutura que a sua empresa precisa."),
         ],
     },

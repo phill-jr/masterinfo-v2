@@ -59,7 +59,7 @@ A consulta de cobertura é feita por CEP no site. Cada bairro abaixo tem página
 - **Estrada Timbé**: via dentro do bairro Jardim Paraíso, na região das marinas de Joinville, com obras de pavimentação em 2022 e 2025. https://masterinfointernet.com/internet-estrada-timbe-joinville/
 - **Paranaguamirim**: nome do tupi-guarani "boca de rio pequeno"; terceiro bairro mais populoso de Joinville, com 33.545 moradores (Censo 2022). https://masterinfointernet.com/internet-paranaguamirim-joinville/
 
-Novos bairros são adicionados à cobertura com frequência.
+Além dos bairros acima, a MasterInfo também atende Centro, América, Glória, Bom Retiro, Vila Nova e Costa e Silva. Novos bairros são adicionados à cobertura com frequência.
 
 ## Diferenciais
 - Atendimento 100% local: equipe que mora em Joinville e atende por WhatsApp, sem 0800 nem robô.
