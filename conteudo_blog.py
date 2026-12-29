@@ -160,8 +160,8 @@ PILARES = [
     },
     {
         "slug": "melhor-internet-joinville",
-        "title": "Qual a Melhor Internet de Joinville? Guia 2026",
-        "desc": "Como escolher a melhor internet de Joinville em 2026: fibra de verdade, estabilidade, suporte local e avaliações reais. Veja os critérios e compare.",
+        "title": "Qual a Melhor Internet de Joinville? Guia Completo",
+        "desc": "Como escolher a melhor internet de Joinville: fibra de verdade, estabilidade, suporte local e avaliações reais. Veja os critérios e compare.",
         "tag": "GUIA · MELHOR INTERNET",
         "h1": "Qual a melhor internet de Joinville? Os critérios que importam",
         "lead": "Não existe uma resposta única, mas existem critérios objetivos para escolher bem: tecnologia, estabilidade real, suporte local e reputação. Veja como avaliar e onde a MasterInfo se encaixa.",
